@@ -1,5 +1,6 @@
 ---
 # Built by GitHub Pages (Jekyll): lists every PDF in every top-level folder.
+# Titles come from _data/titles.yml, falling back to the file name.
 # Look and page frame come from the Hacker theme, set in _config.yml.
 layout: default
 ---
@@ -10,7 +11,7 @@ layout: default
   }
 </style>
 
-<p>All handouts are PDF. <span class="tag">EN</span> English, <span class="tag">HE</span> Hebrew, where the file name says so.</p>
+<p>All handouts are PDF. <span class="tag">EN</span> English, <span class="tag">HE</span> Hebrew.</p>
   {%- assign pdfs = site.static_files | where: "extname", ".pdf" | sort: "path" -%}
   {%- assign courses = pdfs | group_by_exp: "f", "f.path | remove_first: '/' | split: '/' | first" -%}
   {%- for course in courses %}
@@ -27,7 +28,11 @@ layout: default
       {%- else -%}
         {%- assign title = parts | join: " " -%}
         {%- assign lang = "" -%}
-      {%- endif %}
+      {%- endif -%}
+      {%- assign key = f.path | remove_first: "/" -%}
+      {%- assign meta = site.data.titles[key] -%}
+      {%- if meta.title %}{% assign title = meta.title %}{% endif -%}
+      {%- if meta.lang %}{% assign lang = meta.lang %}{% endif %}
     <li><a dir="auto" href="{{ f.path | remove_first: '/' | uri_escape | replace: '&', '%26' }}">{{ title | escape }}</a>
       {%- if lang != "" %}<span class="tag">{{ lang }}</span>{% endif -%}
     </li>

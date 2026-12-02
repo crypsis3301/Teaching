@@ -1,0 +1,56 @@
+# Titles shown on the site, taken from each PDF's title page.
+# Key: the PDF's path in the repo. A PDF with no entry here is listed by its file name.
+# lang is optional (EN / HE); without it, a file name ending in _en or _he sets the tag.
+
+"random_processes/probability_review_ee.pdf":
+  title: "Probability Review for Random Processes and Noise"
+  lang: EN
+"random_processes/probability_review_ee_he.pdf":
+  title: "חזרה על הסתברות לקורס אותות אקראיים ורעש"
+  lang: HE
+"random_processes/lecture2_tutorials_en.pdf":
+  title: "Transformations and Characteristic Functions — Random Processes and Noise: Lecture 2"
+  lang: EN
+"random_processes/lecture2_tutorials_he.pdf":
+  title: "פונקציות של משתנים אקראיים ופונקציות אופייניות — אותות אקראיים ורעש: הרצאה 2"
+  lang: HE
+"random_processes/random_signals_meeting4_he.pdf":
+  title: "אותות אקראיים ורעש: גאוסיות, מתאם ואמידה — מפגש 4"
+  lang: HE
+"random_processes/תרגול_כיתה_שערוך_אופטימלי_פתרונות.pdf":
+  title: "אותות אקראיים ורעש – תרגול כיתה: שאלות ופתרונות — שערוך אופטימלי"
+  lang: HE
+
+"signals_and_systems/signals_complex_tutorials.pdf":
+  title: "Complex Numbers and Basic Continuous-Time Signals"
+  lang: EN
+"signals_and_systems/signals_complex_tutorials_he.pdf":
+  title: "מספרים מרוכבים ואותות בסיסיים בזמן רציף"
+  lang: HE
+"signals_and_systems/continuous_convolution_en.pdf":
+  title: "Continuous-Time Convolution"
+  lang: EN
+"signals_and_systems/continuous_convolution_he.pdf":
+  title: "קונבולוציה בזמן רציף"
+  lang: HE
+"signals_and_systems/discrete_signals_systems_he.pdf":
+  title: "מערכות וקונבולוציה בדידה"
+  lang: HE
+"signals_and_systems/laplace_lti_tutorial_he.pdf":
+  title: "התמרת לפלס ומערכות רציפות"
+  lang: HE
+"signals_and_systems/ss_ClassEx04_Discrete_Signals_&_Systems.pdf":
+  title: "תרגול 04 – מערכות"
+  lang: HE
+"signals_and_systems/ss_ClassEx05_Differential_Equations.pdf":
+  title: "תרגול 05 – פתרון משוואות דיפרנציאליות רגילות"
+  lang: HE
+"signals_and_systems/ss_ClassEx06_Laplace_Transform.pdf":
+  title: "תרגול 06 – התמרת לפלס"
+  lang: HE
+"signals_and_systems/ss_ClassEx07_Laplace & LTI systems.pdf":
+  title: "תרגול 07 – התמרות לפלס ומערכות רציפות"
+  lang: HE
+"signals_and_systems/ss_ClassEx08_Fourier.pdf":
+  title: "תרגול 08 – טורי פורייה והתמרת פורייה"
+  lang: HE
