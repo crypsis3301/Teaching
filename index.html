@@ -1,54 +1,16 @@
 ---
 # Built by GitHub Pages (Jekyll): lists every PDF in every top-level folder.
+# Look and page frame come from the Hacker theme, set in _config.yml.
+layout: default
 ---
-<!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Teaching — Tutorials</title>
 <style>
-  :root {
-    --bg: #fafaf8; --fg: #1d1d1b; --muted: #6b6b66; --line: #e3e3de;
-    --accent: #1f5fa8; --tag-bg: #ecebe6;
-  }
-  @media (prefers-color-scheme: dark) {
-    :root {
-      --bg: #17181a; --fg: #e8e8e4; --muted: #9a9a94; --line: #2e3033;
-      --accent: #7fb2ee; --tag-bg: #26282b;
-    }
-  }
-  * { box-sizing: border-box; }
-  body {
-    margin: 0; background: var(--bg); color: var(--fg);
-    font: 17px/1.55 Georgia, "Times New Roman", serif;
-  }
-  main { max-width: 44rem; margin: 0 auto; padding: 3rem 1.25rem 4rem; }
-  h1 { font-size: 2rem; margin: 0 0 .25rem; letter-spacing: -.01em; }
-  .lead { color: var(--muted); margin: 0 0 2.5rem; }
-  h2 {
-    font-size: 1.25rem; margin: 2.5rem 0 .5rem; padding-bottom: .4rem;
-    border-bottom: 1px solid var(--line);
-  }
-  ul { list-style: none; margin: 0; padding: 0; }
-  li {
-    display: flex; align-items: baseline; justify-content: space-between;
-    gap: 1rem; padding: .55rem 0; border-bottom: 1px solid var(--line);
-  }
-  a { color: var(--accent); text-decoration: none; overflow-wrap: anywhere; }
-  a:hover, a:focus-visible { text-decoration: underline; }
   .tag {
-    flex: none; font: 600 .7rem/1 system-ui, sans-serif; letter-spacing: .06em;
-    color: var(--muted); background: var(--tag-bg);
-    padding: .3rem .45rem; border-radius: 3px;
+    margin-left: .6em; padding: 0 .4em; font-size: .75em;
+    color: #b5e853; border: 1px solid #b5e853; border-radius: 2px;
   }
 </style>
-</head>
-<body>
-<main>
-  <h1>Teaching</h1>
-  <p class="lead">Tutorial handouts, as PDF. EN = English, HE = Hebrew, where the file name says so.</p>
 
+<p>All handouts are PDF. <span class="tag">EN</span> English, <span class="tag">HE</span> Hebrew, where the file name says so.</p>
   {%- assign pdfs = site.static_files | where: "extname", ".pdf" | sort: "path" -%}
   {%- assign courses = pdfs | group_by_exp: "f", "f.path | remove_first: '/' | split: '/' | first" -%}
   {%- for course in courses %}
@@ -72,6 +34,3 @@
     {%- endfor %}
   </ul>
   {%- endfor %}
-</main>
-</body>
-</html>
