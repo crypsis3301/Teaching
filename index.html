@@ -1,3 +1,6 @@
+---
+# Built by GitHub Pages (Jekyll): lists every PDF in every top-level folder.
+---
 <!doctype html>
 <html lang="en">
 <head>
@@ -44,32 +47,31 @@
 <body>
 <main>
   <h1>Teaching</h1>
-  <p class="lead">Tutorial handouts, as PDF. EN = English, HE = Hebrew.</p>
+  <p class="lead">Tutorial handouts, as PDF. EN = English, HE = Hebrew, where the file name says so.</p>
 
-  <h2>Random Processes</h2>
-  <ul>
-    <li><a href="random_processes/probability_review_ee.pdf">Probability review</a><span class="tag">EN</span></li>
-    <li><a href="random_processes/probability_review_ee_he.pdf">Probability review</a><span class="tag">HE</span></li>
-    <li><a href="random_processes/lecture2_tutorials_en.pdf">Lecture 2 tutorials</a><span class="tag">EN</span></li>
-    <li><a href="random_processes/lecture2_tutorials_he.pdf">Lecture 2 tutorials</a><span class="tag">HE</span></li>
-    <li><a href="random_processes/random_signals_meeting4_he.pdf">Random signals — meeting 4</a><span class="tag">HE</span></li>
-    <li><a href="random_processes/תרגול_כיתה_שערוך_אופטימלי_פתרונות.pdf" lang="he" dir="rtl">תרגול כיתה — שערוך אופטימלי — פתרונות</a><span class="tag">HE</span></li>
-  </ul>
+  {%- assign pdfs = site.static_files | where: "extname", ".pdf" | sort: "path" -%}
+  {%- assign courses = pdfs | group_by_exp: "f", "f.path | remove_first: '/' | split: '/' | first" -%}
+  {%- for course in courses %}
+  {%- if course.name contains ".pdf" %}{% continue %}{% endif %}
 
-  <h2>Signals and Systems</h2>
+  <h2>{{ course.name | replace: "_", " " | capitalize }}</h2>
   <ul>
-    <li><a href="signals_and_systems/signals_complex_tutorials.pdf">Signals and complex numbers</a><span class="tag">EN</span></li>
-    <li><a href="signals_and_systems/signals_complex_tutorials_he.pdf">Signals and complex numbers</a><span class="tag">HE</span></li>
-    <li><a href="signals_and_systems/continuous_convolution_en.pdf">Continuous convolution</a><span class="tag">EN</span></li>
-    <li><a href="signals_and_systems/continuous_convolution_he.pdf">Continuous convolution</a><span class="tag">HE</span></li>
-    <li><a href="signals_and_systems/discrete_signals_systems_he.pdf">Discrete signals and systems</a><span class="tag">HE</span></li>
-    <li><a href="signals_and_systems/laplace_lti_tutorial_he.pdf">Laplace and LTI systems</a><span class="tag">HE</span></li>
-    <li><a href="signals_and_systems/ss_ClassEx04_Discrete_Signals_%26_Systems.pdf">Class exercise 4 — Discrete signals and systems</a><span class="tag">PDF</span></li>
-    <li><a href="signals_and_systems/ss_ClassEx05_Differential_Equations.pdf">Class exercise 5 — Differential equations</a><span class="tag">PDF</span></li>
-    <li><a href="signals_and_systems/ss_ClassEx06_Laplace_Transform.pdf">Class exercise 6 — Laplace transform</a><span class="tag">PDF</span></li>
-    <li><a href="signals_and_systems/ss_ClassEx07_Laplace%20%26%20LTI%20systems.pdf">Class exercise 7 — Laplace and LTI systems</a><span class="tag">PDF</span></li>
-    <li><a href="signals_and_systems/ss_ClassEx08_Fourier.pdf">Class exercise 8 — Fourier</a><span class="tag">PDF</span></li>
+    {%- for f in course.items -%}
+      {%- assign parts = f.basename | split: "_" -%}
+      {%- assign suffix = parts | last | downcase -%}
+      {%- if suffix == "he" or suffix == "en" -%}
+        {%- assign title = parts | pop | join: " " -%}
+        {%- assign lang = suffix | upcase -%}
+      {%- else -%}
+        {%- assign title = parts | join: " " -%}
+        {%- assign lang = "" -%}
+      {%- endif %}
+    <li><a dir="auto" href="{{ f.path | remove_first: '/' | uri_escape | replace: '&', '%26' }}">{{ title | escape }}</a>
+      {%- if lang != "" %}<span class="tag">{{ lang }}</span>{% endif -%}
+    </li>
+    {%- endfor %}
   </ul>
+  {%- endfor %}
 </main>
 </body>
 </html>
