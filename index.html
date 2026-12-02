@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Teaching — Tutorials</title>
+<style>
+  :root {
+    --bg: #fafaf8; --fg: #1d1d1b; --muted: #6b6b66; --line: #e3e3de;
+    --accent: #1f5fa8; --tag-bg: #ecebe6;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #17181a; --fg: #e8e8e4; --muted: #9a9a94; --line: #2e3033;
+      --accent: #7fb2ee; --tag-bg: #26282b;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--fg);
+    font: 17px/1.55 Georgia, "Times New Roman", serif;
+  }
+  main { max-width: 44rem; margin: 0 auto; padding: 3rem 1.25rem 4rem; }
+  h1 { font-size: 2rem; margin: 0 0 .25rem; letter-spacing: -.01em; }
+  .lead { color: var(--muted); margin: 0 0 2.5rem; }
+  h2 {
+    font-size: 1.25rem; margin: 2.5rem 0 .5rem; padding-bottom: .4rem;
+    border-bottom: 1px solid var(--line);
+  }
+  ul { list-style: none; margin: 0; padding: 0; }
+  li {
+    display: flex; align-items: baseline; justify-content: space-between;
+    gap: 1rem; padding: .55rem 0; border-bottom: 1px solid var(--line);
+  }
+  a { color: var(--accent); text-decoration: none; overflow-wrap: anywhere; }
+  a:hover, a:focus-visible { text-decoration: underline; }
+  .tag {
+    flex: none; font: 600 .7rem/1 system-ui, sans-serif; letter-spacing: .06em;
+    color: var(--muted); background: var(--tag-bg);
+    padding: .3rem .45rem; border-radius: 3px;
+  }
+</style>
+</head>
+<body>
+<main>
+  <h1>Teaching</h1>
+  <p class="lead">Tutorial handouts, as PDF. EN = English, HE = Hebrew.</p>
+
+  <h2>Random Processes</h2>
+  <ul>
+    <li><a href="random_processes/probability_review_ee.pdf">Probability review</a><span class="tag">EN</span></li>
+    <li><a href="random_processes/probability_review_ee_he.pdf">Probability review</a><span class="tag">HE</span></li>
+    <li><a href="random_processes/lecture2_tutorials_en.pdf">Lecture 2 tutorials</a><span class="tag">EN</span></li>
+    <li><a href="random_processes/lecture2_tutorials_he.pdf">Lecture 2 tutorials</a><span class="tag">HE</span></li>
+    <li><a href="random_processes/random_signals_meeting4_he.pdf">Random signals — meeting 4</a><span class="tag">HE</span></li>
+    <li><a href="random_processes/תרגול_כיתה_שערוך_אופטימלי_פתרונות.pdf" lang="he" dir="rtl">תרגול כיתה — שערוך אופטימלי — פתרונות</a><span class="tag">HE</span></li>
+  </ul>
+
+  <h2>Signals and Systems</h2>
+  <ul>
+    <li><a href="signals_and_systems/signals_complex_tutorials.pdf">Signals and complex numbers</a><span class="tag">EN</span></li>
+    <li><a href="signals_and_systems/signals_complex_tutorials_he.pdf">Signals and complex numbers</a><span class="tag">HE</span></li>
+    <li><a href="signals_and_systems/continuous_convolution_en.pdf">Continuous convolution</a><span class="tag">EN</span></li>
+    <li><a href="signals_and_systems/continuous_convolution_he.pdf">Continuous convolution</a><span class="tag">HE</span></li>
+    <li><a href="signals_and_systems/discrete_signals_systems_he.pdf">Discrete signals and systems</a><span class="tag">HE</span></li>
+    <li><a href="signals_and_systems/laplace_lti_tutorial_he.pdf">Laplace and LTI systems</a><span class="tag">HE</span></li>
+    <li><a href="signals_and_systems/ss_ClassEx04_Discrete_Signals_%26_Systems.pdf">Class exercise 4 — Discrete signals and systems</a><span class="tag">PDF</span></li>
+    <li><a href="signals_and_systems/ss_ClassEx05_Differential_Equations.pdf">Class exercise 5 — Differential equations</a><span class="tag">PDF</span></li>
+    <li><a href="signals_and_systems/ss_ClassEx06_Laplace_Transform.pdf">Class exercise 6 — Laplace transform</a><span class="tag">PDF</span></li>
+    <li><a href="signals_and_systems/ss_ClassEx07_Laplace%20%26%20LTI%20systems.pdf">Class exercise 7 — Laplace and LTI systems</a><span class="tag">PDF</span></li>
+    <li><a href="signals_and_systems/ss_ClassEx08_Fourier.pdf">Class exercise 8 — Fourier</a><span class="tag">PDF</span></li>
+  </ul>
+</main>
+</body>
+</html>
